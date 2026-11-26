@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { resolve, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import './build.mjs';
+import { places } from './structures.mjs';
+const root=join(dirname(fileURLToPath(import.meta.url)),'dist');
+const pages=(await readdir(root)).filter(file=>file.endsWith('.html'));
+let checks=0;
+const check=(value,message)=>{assert.ok(value,message);checks++;};
+for(const page of pages){
+ const text=await readFile(join(root,page),'utf8');
+ check((text.match(/<h1[ >]/g)||[]).length===1,`${page}: one h1`);
+ check(text.includes('name="description"'),`${page}: description`);
+ check(text.includes('name="robots" content="index, follow"')&&text.includes('rel="canonical"'),`${page}: publication indexing metadata`);
+ check(!text.includes('LOCAL PREVIEW'),`${page}: live status label`);
+ check(text.includes('id="main"'),`${page}: skip target`);
+ check(!/PMW Visuals|Asterion|camp-evening\.png|lakeside\.jpg|<video|<iframe|googlesyndication|google-analytics/i.test(text),`${page}: correct branding; no footage/tracking`);
+ for(const match of text.matchAll(/(?:href|src)="([^"<>]+)"/g)){
+  const ref=match[1];
+  if(/^(?:https?:|mailto:|data:)/.test(ref))continue;
+  const [path,hash]=ref.split('#');
+  const target=resolve(root,path||page);
+  check((await stat(target)).isFile(),`${page}: ${ref} exists`);
+  if(hash){const body=await readFile(target,'utf8');check(body.includes(`id="${hash}"`),`${page}: ${ref} anchor`);}
+ }
+}
+const download=await readFile(join(root,'downloads.html'),'utf8');
+check(!/href="[^"]+\.apk/i.test(download),'No private APK offered');
+check(download.includes('Public build<br>in preparation'),'Honest release state');
+const contact=await readFile(join(root,'contact.html'),'utf8');
+check(contact.includes('manvirupemitha@gmail.com'),'Correct contact');
+check(contact.includes('It has not been sent.'),'Honest email status');
+const script=await readFile(join(root,'assets/site.js'),'utf8');
+check(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage/.test(script),'No contact exfiltration or storage');
+const assets=await readdir(join(root,'assets'));
+check(!assets.some(name=>/lakeside|meadow|poseidon|sanctuary\.jpg/.test(name)),'No game screenshots in package');
+const hero=await stat(join(root,'assets/sanctuary-art.jpg'));
+check(hero.size<1000000,'Hero asset below 1 MB');
+const domain=(await readFile(join(root,'CNAME'),'utf8')).trim();
+check(domain==='olympia.pmwvisuals.com','Configured custom subdomain');
+const sitemap=await readFile(join(root,'sitemap.xml'),'utf8');
+check(sitemap.includes(`https://${domain}/structures.html`)&&!sitemap.includes('chatgpt.site'),'Sitemap uses the custom domain');
+for(const page of pages){
+ const html=await readFile(join(root,page),'utf8');
+ check(!html.includes('chatgpt.site')&&html.includes(`https://${domain}/`),`${page}: GitHub publication metadata`);
+}
+const guide=await readFile(join(root,'structures.html'),'utf8');
+check(new Set(places.map(p=>p.id)).size===places.length,'Unique guide destinations');
+check(places.filter(p=>p.group==='Temples').length===12,'All twelve temples covered');
+check(places.filter(p=>p.group==='Temples'&&p.status==='Coming soon').length===9,'Nine temple interiors honestly marked coming soon');
+for(const p of places){
+ check(guide.includes(`id="place-${p.id}"`),`${p.name}: deep link`);
+ check(p.role&&p.description&&p.purpose&&p.actions.length&&p.future,`${p.name}: complete visitor information`);
+}
+check(guide.includes('id="place-search"')&&guide.includes('aria-label="Filter destinations"'),'Guide search and accessible categories');
+check(guide.includes('NOT A GAME MAP')&&guide.includes('SYMBOLIC ILLUSTRATION'),'Illustration context visible');
+console.log(`PASS: ${checks} checks across ${pages.length} pages.`);
