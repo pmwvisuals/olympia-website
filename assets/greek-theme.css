@@ -1,4 +1,6 @@
 /* A restrained classical finish: marble, aged bronze, olive and architectural rhythm. */
+ .hero .tagline{letter-spacing:.14em;font-size:12px;gap:12px}
+ @media(max-width:540px){.hero .tagline{font-size:9px;letter-spacing:.12em;gap:8px}.hero .tagline span{width:16px;flex-shrink:0}}
 :root{--ink:#2e3428;--muted:#6b6c5d;--paper:#f4efdf;--line:#d7cfb9;--gold:#c6a268;--forest:#232e25;--reading:'Palatino Linotype',Palatino,Georgia,serif}
 body{background: url('marble-veins.svg') center top/1200px auto repeat,var(--paper);font-family:var(--reading);font-size:17px;line-height:1.8}
 h1,h2,h3{letter-spacing:-.025em;text-wrap:balance}

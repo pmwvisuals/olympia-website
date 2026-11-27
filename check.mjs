@@ -15,6 +15,7 @@ for(const page of pages){
  check(text.includes('name="robots" content="index, follow"')&&text.includes('rel="canonical"'),`${page}: publication indexing metadata`);
  check(!text.includes('LOCAL PREVIEW'),`${page}: live status label`);
  check(text.includes('id="main"'),`${page}: skip target`);
+ check(!/Half-Blood|Heirs of Divine|HEIRS OF DIVINE/.test(text),`${page}: retired game name removed`);
  check(!/PMW Visuals|Asterion|camp-evening\.png|lakeside\.jpg|<video|<iframe|googlesyndication|google-analytics/i.test(text),`${page}: correct branding; no footage/tracking`);
  for(const match of text.matchAll(/(?:href|src)="([^"<>]+)"/g)){
   const ref=match[1];
@@ -32,6 +33,9 @@ const contact=await readFile(join(root,'contact.html'),'utf8');
 check(contact.includes('manvirupemitha@gmail.com'),'Correct contact');
 check(contact.includes('It has not been sent.'),'Honest email status');
 const script=await readFile(join(root,'assets/site.js'),'utf8');
+check(script.includes('Olympia')&&!script.includes('Half-Blood'),'Contact email subject uses Olympia');
+const homePage=await readFile(join(root,'index.html'),'utf8');
+check(homePage.includes('The Divine Sons of Olympus')&&homePage.includes('<span>Olympia</span>'),'New name and tagline on the homepage');
 check(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage/.test(script),'No contact exfiltration or storage');
 const assets=await readdir(join(root,'assets'));
 check(!assets.some(name=>/lakeside|meadow|poseidon|sanctuary\.jpg/.test(name)),'No game screenshots in package');

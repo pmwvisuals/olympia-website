@@ -1,6 +1,6 @@
 # Olympia official website
 
-Official website for **Half-Blood’s Sanctuary: Heirs of Divine**, by **Olympia**. Prepared for GitHub Pages at **https://olympia.pmwvisuals.com**; local preview remains available.
+Official website for **Olympia: The Divine Sons of Olympus**, by **Olympia**. Prepared for GitHub Pages at **https://olympia.pmwvisuals.com**; local preview remains available.
 
 ## Preview
 
