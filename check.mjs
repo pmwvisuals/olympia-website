@@ -42,7 +42,7 @@ check(!assets.some(name=>/lakeside|meadow|poseidon|sanctuary\.jpg/.test(name)),'
 const hero=await stat(join(root,'assets/sanctuary-art.jpg'));
 check(hero.size<1000000,'Hero asset below 1 MB');
 const domain=(await readFile(join(root,'CNAME'),'utf8')).trim();
-check(domain==='olympia.pmwvisuals.com','Configured custom subdomain');
+check(domain==='studio.pmwvisuals.com','Configured custom subdomain');
 const sitemap=await readFile(join(root,'sitemap.xml'),'utf8');
 check(sitemap.includes(`https://${domain}/structures.html`)&&!sitemap.includes('chatgpt.site'),'Sitemap uses the custom domain');
 for(const page of pages){

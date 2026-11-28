@@ -1,6 +1,6 @@
 # Olympia official website
 
-Official website for **Olympia: The Divine Sons of Olympus**, by **Olympia**. Prepared for GitHub Pages at **https://olympia.pmwvisuals.com**; local preview remains available.
+Official website for **Olympia: The Divine Sons of Olympus**, by **Olympia**. Prepared for GitHub Pages at **https://studio.pmwvisuals.com**; local preview remains available.
 
 ## Preview
 
@@ -30,7 +30,7 @@ The form prepares an email to **manvirupemitha@gmail.com** and provides a copyab
 
 1. Create the public repository `pmwvisuals/olympia-website` and upload the website source, assets and `.github/workflows/pages.yml` to `main`.
 2. In the repository's **Settings → Pages → Build and deployment**, choose **GitHub Actions**. Run **Publish Olympia website** from the Actions tab if the initial run took place before Pages was enabled.
-3. In **Settings → Pages → Custom domain**, save `olympia.pmwvisuals.com`. The repository setting is required; GitHub ignores CNAME files for Actions-based publishing.
+3. In **Settings → Pages → Custom domain**, save `studio.pmwvisuals.com`. The repository setting is required; GitHub ignores CNAME files for Actions-based publishing.
 4. At the DNS provider for `pmwvisuals.com`, create a **CNAME** with name **olympia**, target **pmwvisuals.github.io**, and the provider's default TTL. Do not change the main site's `@` or `www` records. Do not include the repository name in the CNAME target.
 5. When GitHub's DNS check succeeds and the certificate is available, enable **Enforce HTTPS**. Check the home page, `/structures.html`, an interactive destination, and `/sitemap.xml`.
 
