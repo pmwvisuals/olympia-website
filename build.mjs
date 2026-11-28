@@ -2,6 +2,7 @@ import { mkdir, writeFile, cp, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { guideMarkup } from './structures.mjs';
+import { privacyPage } from './privacy.mjs';
 const root=dirname(fileURLToPath(import.meta.url));
 const out=join(root,'dist');
 const publication=JSON.parse(await readFile(join(root,'publication.json'),'utf8'));
@@ -47,6 +48,7 @@ pages.index.content=pages.index.content.replace('<section class="vision-band">',
 pages.world.content=pages.world.content.replace('<section class="soft-section" id="sanctuary">',guideTeaser+'<section class="soft-section" id="sanctuary">');
 pages.game.content=pages.game.content.replace(cta,guideTeaser+cta);
 pages.privacy.content=pages.privacy.content.replace('<h2>Local preview and hosting</h2><p>The current version is a local preview. When the site is publicly hosted, the hosting service may process connection information such as IP addresses and request logs. This notice must be updated with the actual hosting arrangements before launch.</p>','<h2>Website hosting</h2><p>This website is prepared for hosting on GitHub Pages at olympia.pmwvisuals.com. GitHub processes technical information needed to deliver and secure its service, which may include IP addresses and request details. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> for the platform’s practices. The website itself does not add analytics or tracking services.</p>');
+pages.privacy = privacyPage(heading, email);
 for(const [slug,page] of Object.entries(pages)){
  const url=siteOrigin+(slug==='index'?'/':'/'+slug+'.html');
  const metadata=`<link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:image" content="${siteOrigin}/assets/sanctuary-art.jpg"><meta property="og:image:alt" content="Ancient Greek sanctuary concept artwork — not gameplay"><meta name="twitter:card" content="summary_large_image">`;
