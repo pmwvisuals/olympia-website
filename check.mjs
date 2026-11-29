@@ -28,16 +28,16 @@ for(const page of pages){
 }
 for(const page of pages){
  const html=await readFile(join(root,page),'utf8');
- check(html.includes('<span>PMW STUDIO<small>'),page+': PMW Studio visible in shared identity');
- check(html.includes('© 2026 PMW Studio · Olympia'),page+': studio credit in footer');
- check(html.includes('| PMW Studio</title>'),page+': studio in browser title');
+ check(html.includes('<span>PMW STUDIO™<small>'),page+': PMW Studio™ visible in shared identity');
+ check(html.includes('© 2026 PMW Studio™ · Olympia'),page+': studio credit in footer');
+ check(html.includes('| PMW Studio™</title>'),page+': studio in browser title');
 }
 const studio=await readFile(join(root,'studio.html'),'utf8');
-check(studio.includes('MEET PMW STUDIO')&&studio.includes('debut game in development at PMW Studio'),'Publisher and game clearly distinguished');
+check(studio.includes('MEET PMW STUDIO™')&&studio.includes('debut game in development at PMW Studio™'),'Publisher and game clearly distinguished');
 const press=await readFile(join(root,'press.html'),'utf8');
-check(press.includes('<dt>Developer</dt><dd>PMW Studio</dd>'),'Press developer attribution');
+check(press.includes('<dt>Developer</dt><dd>PMW Studio™</dd>'),'Press developer attribution');
 const policy=await readFile(join(root,'privacy.html'),'utf8');
-check(policy.includes('PMW Studio is the developer'),'Privacy contact attribution');
+check(policy.includes('PMW Studio™ is the developer'),'Privacy contact attribution');
 const download=await readFile(join(root,'downloads.html'),'utf8');
 check(!/href="[^"]+\.apk/i.test(download),'No private APK offered');
 check(download.includes('Public build<br>in preparation'),'Honest release state');
@@ -47,7 +47,7 @@ check(contact.includes('It has not been sent.'),'Honest email status');
 const script=await readFile(join(root,'assets/site.js'),'utf8');
 check(script.includes('Olympia')&&!script.includes('Half-Blood'),'Contact email subject uses Olympia');
 const homePage=await readFile(join(root,'index.html'),'utf8');
-check(homePage.includes('Created by <a href="studio.html">PMW Studio</a>'),'Studio credit above hero description');
+check(homePage.includes('Created by <a href="studio.html">PMW Studio™</a>'),'Studio credit above hero description');
 check(homePage.includes('The Divine Sons of Olympus')&&homePage.includes('<span>Olympia</span>'),'New name and tagline on the homepage');
 check(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage/.test(script),'No contact exfiltration or storage');
 const assets=await readdir(join(root,'assets'));
