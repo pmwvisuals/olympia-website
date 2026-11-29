@@ -10,7 +10,7 @@ form?.addEventListener('submit',event=>{
   event.preventDefault();
   if(!form.reportValidity())return;
   const data=new FormData(form);
-  const subject=`${data.get('topic')} — Olympia`;
+  const subject=`${data.get('topic')} — PMW Studio · Olympia`;
   const message=`Name: ${data.get('name')}\nReply email: ${data.get('email')}\nTopic: ${data.get('topic')}\n\n${data.get('message')}`;
   document.querySelector('#email-open').href=`mailto:manvirupemitha@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   document.querySelector('#email-copy').value=`To: manvirupemitha@gmail.com\nSubject: ${subject}\n\n${message}`;

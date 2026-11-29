@@ -1,6 +1,6 @@
 # Olympia official website
 
-Official website for **Olympia: The Divine Sons of Olympus**, by **Olympia**. Prepared for GitHub Pages at **https://studio.pmwvisuals.com**; local preview remains available.
+Official website for **Olympia: The Divine Sons of Olympus**, by **PMW Studio**. Prepared for GitHub Pages at **https://studio.pmwvisuals.com**; local preview remains available.
 
 ## Preview
 
@@ -42,4 +42,4 @@ Public downloads remain pending. Do not expose internal APKs until the public re
 
 The current site loads no analytics, ads or tracking cookies. AdSense readiness is not an approval guarantee. Before enabling ads, complete the actual public-site review, update the privacy notice with the real services and hosting practices, configure applicable consent management, and add the real publisher configuration. Do not reuse another site’s ad IDs.
 
-The studio page and roadmap describe intent, not registered company status, funding, commercial traction or promised launch dates. Check final branding and artwork rights before commercial publication.
+The PMW Studio page and roadmap describe intent, not registered company status, funding, commercial traction or promised launch dates. Check final branding and artwork rights before commercial publication.
