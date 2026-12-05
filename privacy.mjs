@@ -2,14 +2,14 @@ export function privacyPage(heading, email) {
  return {
   title: 'Game & website privacy policy',
   desc: 'Privacy for Olympia: The Divine Sons of Olympus: device saves, player profiles, optional rewarded ads, privacy choices and support.',
-  content: `${heading('YOUR INFORMATION', 'Privacy policy', 'Olympia: The Divine Sons of Olympus · Game and website · Effective 28 November 2026')}
+  content: `${heading('YOUR INFORMATION', 'Privacy policy', 'Olympia: The Divine Sons of Olympus · Game and website · Effective 5 December 2026')}
 <section class="wrap section-topless prose legal">
 <p>This policy explains how PMW Studio™ handles information in the current game and at studio.pmwvisuals.com. PMW Studio™ is the developer responsible for the game’s own data practices. Contact <a href="mailto:${email}">${email}</a> for privacy questions or requests. The game is in development; services can differ between Windows, Android and test builds.</p>
 <nav aria-label="Privacy policy sections"><a href="#game-privacy">Game information</a> · <a href="#advertising">Advertising</a> · <a href="#your-choices">Your choices</a> · <a href="#website-privacy">Website</a></nav>
 
 <h2 id="game-privacy">1. Information the game saves on your device</h2>
-<p>The game asks for a player name and age. You can use a nickname rather than your real name. The current game stores these details on your device with your progress; it does not upload your profile to an PMW Studio™ account service or pass your entered name or age to the advertising integration.</p>
-<p>Saved information includes quests, experience, gold and gems, health, inventory and upgrades, blessings, discoveries, training results, rewards, tutorial progress, in-game position and direction, and graphics, movement and sound settings. Daily rewards and optional-ad reward records are also stored locally so progress and rewards survive restarting. In-game position means a location in the fictional world, not your physical location.</p>
+<p>The game asks for a player name and age. You can use a nickname rather than your real name. The current game stores these details on your device with your progress; it does not upload your profile to a PMW Studio™ account service or pass your entered name or age to the advertising integration.</p>
+<p>Saved information includes quests, experience, gold and gems, health, inventory and upgrades, blessings, discoveries, training results, rewards, tutorial progress, in-game position and direction, and graphics, movement and sound settings. The version and UTC time of your first-launch terms and privacy acknowledgement are stored locally. Daily rewards and optional-ad reward records are also stored locally so progress and rewards survive restarting. In-game position means a location in the fictional world, not your physical location.</p>
 <p>Local save files and recovery copies are used to run the game, restore progress, personalise the welcome screen and apply your choices. The current game has no Olympia sign-in, cloud-save service, player chat or public profile. Your operating system may separately back up app data according to its settings.</p>
 
 <h2 id="advertising">2. Optional rewarded advertising on mobile</h2>
@@ -19,7 +19,7 @@ export function privacyPage(heading, email) {
 <p>Where Unity Ads supplies an ad, it may process device identifiers, IP-derived location, ad interactions and technical information for advertising, measurement and fraud prevention under the <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Game Player and App User Privacy Policy</a>. Advertising providers control their own storage and retention under their policies. PMW Studio™ may receive advertising performance and revenue reports; the current game does not send its local progress file to these providers.</p>
 
 <h2 id="your-choices">3. Your privacy choices</h2>
-<p>Mobile advertising builds use Google’s consent tools to show a privacy message where required and check whether ads can be requested. Where required by the consent service, open <strong>Pause → AD PRIVACY</strong> to review or change advertising choices. Availability and the choices shown depend on your region, build and advertising configuration. Personalisation choices do not necessarily stop contextual ads or processing for security and measurement.</p>
+<p>Mobile advertising builds use Google’s consent tools to show a privacy message where required and check whether ads can be requested. Where required by the consent service, open <strong>LEGAL → AD PRIVACY CHOICES</strong> to review or change advertising choices. Availability and the choices shown depend on your region, build and advertising configuration. Personalisation choices do not necessarily stop contextual ads or processing for security and measurement.</p>
 <p>You can also use Android’s advertising privacy controls to reset or delete the advertising ID where supported. Names and locations of these controls vary by Android version. Choosing not to watch an optional video is separate from changing advertising consent.</p>
 <p>You can edit your saved name and age in the game’s profile screen. To remove Android game data, close the game and use <strong>Settings → Apps → Olympia → Storage → Clear data</strong> (wording varies by device). This deletes local progress and settings, not only the profile. On Windows, contact us for help removing the local save and recovery copies. PMW Studio™ cannot remotely retrieve or erase a save that remains only on your device. Operating-system backups and information already held by advertising providers need to be managed separately.</p>
 
@@ -32,7 +32,7 @@ export function privacyPage(heading, email) {
 <p>We do not sell your local profile or progress. Advertising processing is described separately above; this statement does not mean advertising providers collect no data. We may disclose support information where required by law, to protect people or rights, or to service providers helping us handle the enquiry. Email, hosting and advertising providers may process information in countries other than yours under their own policies and safeguards.</p>
 <p>Local saves remain until removed or replaced by you or the operating system. Recovery copies may remain until replaced or cleared. No storage or transmission method is completely secure. Keep your device protected and share only necessary support information.</p>
 
-<h2>6. Children and parents</h2>
+<h2>6. Children and parents</h2><p>The intended audience is ages 7 and above; this is not an approved store age rating. The publisher must configure age-appropriate advertising and consent handling before public distribution.</p>
 <p>The profile age field is stored locally; it is not identity verification or verified parental consent. It does not by itself select child-appropriate advertising settings. Parents and guardians can contact us about information a child has sent to PMW Studio™ and request its removal. Please do not send a child’s full name or other unnecessary personal information in support messages. Any public release aimed at children must have appropriate age, advertising and consent handling in place; this policy does not replace those controls.</p>
 
 <h2>7. Privacy requests</h2>
@@ -43,8 +43,9 @@ export function privacyPage(heading, email) {
 <p>The website itself adds no advertising scripts, analytics, tracking cookies or account sign-in. Its fonts and visual assets are served with the site. This statement concerns the website, not the separate mobile advertising integration.</p>
 <p>The site is hosted on GitHub Pages and uses Cloudflare for domain and DNS services; Cloudflare may also deliver traffic where its proxy is enabled. Providers can process connection information, such as IP addresses and requests, to deliver and secure their services. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>. Following an external link subjects that visit to the destination’s policies.</p>
 
-<h2>9. Changes to this policy</h2>
+<h2>9. Game terms and third-party notices</h2><p>Read the <a href="game-terms.html">game terms of use</a> and <a href="asset-notices.html">third-party asset and software notices</a>. First-launch acknowledgement of game terms and this policy is separate from advertising consent.</p><h2>10. Changes to this policy</h2>
 <p>We will update this page and its effective date when the game’s data practices change, including any future accounts, cloud saves, purchases, analytics or additional advertising partners. Where required, we will provide an additional notice or seek consent before the change takes effect. Questions can be sent to <a href="mailto:${email}">${email}</a>.</p>
 </section>`
  };
 }
+
