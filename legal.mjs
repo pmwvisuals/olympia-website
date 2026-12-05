@@ -19,8 +19,8 @@ export async function gameLegalPages(heading) {
    return `<p>${lines.join('<br>')}</p>`;
   }).join('\n');
   pages[slug] = {
-   title, desc: `${title} for Olympia: The Divine Sons of Olympus. Version 2026-12-05.1.`,
-   content: `${heading('GAME INFORMATION', title, 'Effective 5 December 2026 · Version 2026-12-05.1')}
+   title, desc: `${title} for Olympia: The Divine Sons of Olympus. Version 2026-12-05.2.`,
+   content: `${heading('GAME INFORMATION', title, 'Effective 5 December 2026 · Version 2026-12-05.2')}
 <section class="wrap section-topless prose legal" style="overflow-wrap:anywhere">
 <nav aria-label="Game legal documents"><a href="legal.html">Overview</a> · <a href="game-terms.html">Game terms</a> · <a href="privacy.html">Privacy policy</a> · <a href="asset-notices.html">Asset notices</a></nav>
 ${paragraphs}</section>`
@@ -28,3 +28,4 @@ ${paragraphs}</section>`
  }
  return pages;
 }
+

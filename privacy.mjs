@@ -32,7 +32,7 @@ export function privacyPage(heading, email) {
 <p>We do not sell your local profile or progress. Advertising processing is described separately above; this statement does not mean advertising providers collect no data. We may disclose support information where required by law, to protect people or rights, or to service providers helping us handle the enquiry. Email, hosting and advertising providers may process information in countries other than yours under their own policies and safeguards.</p>
 <p>Local saves remain until removed or replaced by you or the operating system. Recovery copies may remain until replaced or cleared. No storage or transmission method is completely secure. Keep your device protected and share only necessary support information.</p>
 
-<h2>6. Children and parents</h2><p>The intended audience is ages 7 and above; this is not an approved store age rating. The publisher must configure age-appropriate advertising and consent handling before public distribution.</p>
+<h2>6. Children and parents</h2><p>The intended audience is ages 13 and above; this is not an approved store age rating. Profile setup requires an entered age of at least 13. The publisher must configure appropriate teen advertising and consent handling before public distribution.</p>
 <p>The profile age field is stored locally; it is not identity verification or verified parental consent. It does not by itself select child-appropriate advertising settings. Parents and guardians can contact us about information a child has sent to PMW Studio™ and request its removal. Please do not send a child’s full name or other unnecessary personal information in support messages. Any public release aimed at children must have appropriate age, advertising and consent handling in place; this policy does not replace those controls.</p>
 
 <h2>7. Privacy requests</h2>
@@ -48,4 +48,5 @@ export function privacyPage(heading, email) {
 </section>`
  };
 }
+
 
