@@ -4,7 +4,7 @@ export function privacyPage(heading, email) {
   desc: 'Privacy for Olympia: The Divine Sons of Olympus: device saves, player profiles, optional rewarded ads, privacy choices and support.',
   content: `${heading('YOUR INFORMATION', 'Privacy policy', 'Olympia: The Divine Sons of Olympus · Game and website · Effective 5 December 2026')}
 <section class="wrap section-topless prose legal">
-<p>This policy explains how PMW Studio™ handles information in the current game and at studio.pmwvisuals.com. PMW Studio™ is the developer responsible for the game’s own data practices. Contact <a href="mailto:${email}">${email}</a> for privacy questions or requests. The game is in development; services can differ between Windows, Android and test builds.</p>
+<p>This policy explains how PMW Studio™ handles information in the current game and at pmwstudio.space. PMW Studio™ is the developer responsible for the game’s own data practices. Contact <a href="mailto:${email}">${email}</a> for privacy questions or requests. The game is in development; services can differ between Windows, Android and test builds.</p>
 <nav aria-label="Privacy policy sections"><a href="#game-privacy">Game information</a> · <a href="#advertising">Advertising</a> · <a href="#your-choices">Your choices</a> · <a href="#website-privacy">Website</a></nav>
 
 <h2 id="game-privacy">1. Information the game saves on your device</h2>

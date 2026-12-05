@@ -55,7 +55,7 @@ check(!assets.some(name=>/lakeside|meadow|poseidon|sanctuary\.jpg/.test(name)),'
 const hero=await stat(join(root,'assets/sanctuary-art.jpg'));
 check(hero.size<1000000,'Hero asset below 1 MB');
 const domain=(await readFile(join(root,'CNAME'),'utf8')).trim();
-check(domain==='studio.pmwvisuals.com','Configured custom subdomain');
+check(domain==='pmwstudio.space','Configured custom subdomain');
 const sitemap=await readFile(join(root,'sitemap.xml'),'utf8');
 check(sitemap.includes(`https://${domain}/structures.html`)&&!sitemap.includes('chatgpt.site'),'Sitemap uses the custom domain');
 for(const page of pages){
@@ -73,3 +73,4 @@ for(const p of places){
 check(guide.includes('id="place-search"')&&guide.includes('aria-label="Filter destinations"'),'Guide search and accessible categories');
 check(guide.includes('NOT A GAME MAP')&&guide.includes('SYMBOLIC ILLUSTRATION'),'Illustration context visible');
 console.log(`PASS: ${checks} checks across ${pages.length} pages.`);
+
