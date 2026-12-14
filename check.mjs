@@ -29,7 +29,7 @@ for(const page of pages){
 for(const page of pages){
  const html=await readFile(join(root,page),'utf8');
  check(html.includes('<span>PMW STUDIO™<small>'),page+': PMW Studio™ visible in shared identity');
- check(html.includes('© 2026 PMW Studio™ · Olympia'),page+': studio credit in footer');
+ check(html.includes('© 2026 PMW Studio™'),page+': studio credit in footer');
  check(html.includes('| PMW Studio™</title>'),page+': studio in browser title');
 }
 const studio=await readFile(join(root,'studio.html'),'utf8');
@@ -45,8 +45,11 @@ const contact=await readFile(join(root,'contact.html'),'utf8');
 check(contact.includes('manvirupemitha@gmail.com'),'Correct contact');
 check(contact.includes('It has not been sent.'),'Honest email status');
 const script=await readFile(join(root,'assets/site.js'),'utf8');
-check(script.includes('Olympia')&&!script.includes('Half-Blood'),'Contact email subject uses Olympia');
-const homePage=await readFile(join(root,'index.html'),'utf8');
+check(script.includes('PMW Studio™')&&!script.includes('Half-Blood'),'Contact email subject uses studio brand');
+const homePage=await readFile(join(root,'olympia.html'),'utf8');
+const studioHome=await readFile(join(root,'index.html'),'utf8');
+check(studioHome.includes('Work management')&&studioHome.includes('href="olympia.html"'),'Studio homepage lists both projects');
+check(studioHome.includes('id="projects"')&&!studioHome.includes('<span>Olympia</span>'),'Studio, not Olympia, owns homepage');
 check(homePage.includes('Created by <a href="studio.html">PMW Studio™</a>'),'Studio credit above hero description');
 check(homePage.includes('The Divine Sons of Olympus')&&homePage.includes('<span>Olympia</span>'),'New name and tagline on the homepage');
 check(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage/.test(script),'No contact exfiltration or storage');
@@ -73,4 +76,3 @@ for(const p of places){
 check(guide.includes('id="place-search"')&&guide.includes('aria-label="Filter destinations"'),'Guide search and accessible categories');
 check(guide.includes('NOT A GAME MAP')&&guide.includes('SYMBOLIC ILLUSTRATION'),'Illustration context visible');
 console.log(`PASS: ${checks} checks across ${pages.length} pages.`);
-
